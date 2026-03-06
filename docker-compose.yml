@@ -1,0 +1,12 @@
+services:
+  worldmonitor:
+    build:
+      context: .
+    container_name: worldmonitor
+    restart: unless-stopped
+    ports:
+      - "19200:19200"
+    env_file:
+      - .env.local
+    environment:
+      PORT: 19200
